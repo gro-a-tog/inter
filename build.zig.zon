@@ -1,0 +1,12 @@
+.{
+    .name = .inter,
+    .version = "4.1.0",
+    .fingerprint = 0x7c802d6f03235a6e, // Changing this has security and trust implications.
+    .paths = .{
+        "build.zig.zon",
+        "InterVariable.ttf",
+        "InterVariable-Italic.ttf",
+        "LICENSE.txt",
+        "README.md",
+    },
+}
