@@ -1,28 +1,28 @@
 # Inter
 
-The font files of [Inter](https://rsms.me/inter/) as a Zig package, for a
-program that ships the typeface with itself. Inter is by Rasmus Andersson and
-the Inter Project Authors, under the SIL Open Font License 1.1. The license
-is in `LICENSE.txt`.
+This repository holds the font files of [Inter](https://rsms.me/inter/) as a
+Zig package, for a program that ships the typeface with itself. Inter is by
+Rasmus Andersson and the Inter Project Authors, under the SIL Open Font
+License 1.1. The license is in `LICENSE.txt`.
 
-Upstream's repository holds the sources of the typeface. The font files come
-out of its release archives, so this repository is not a copy of upstream's
-history. It holds three files of one release, unchanged:
+Upstream's repository holds the sources of the typeface. Upstream publishes
+the font files in its release archives, so this repository is not a copy of
+upstream's history. It holds three files of one release, unchanged:
 
 | File | What it is |
 |---|---|
 | `InterVariable.ttf` | The upright faces, as one variable font. |
 | `InterVariable-Italic.ttf` | The italic faces, as one variable font. |
-| `LICENSE.txt` | The license, which has to travel with the fonts. |
+| `LICENSE.txt` | The license, which every copy of the fonts has to include. |
 
-Both fonts carry the family name "Inter Variable". Each has two axes: weight
+Both fonts have the family name "Inter Variable". Each has two axes: weight
 (`wght`, 100 to 900, default 400) and optical size (`opsz`, 14 to 32,
 default 14). Neither is hinted.
 
 ## Where the files come from
 
-Release 4.1 of 2024-11-16, which upstream built from tag `v4.1`, commit
-`e3a3d4c57d5ecc01453a575621882a384c1995a3`:
+The files come from release 4.1 of 2024-11-16, which upstream built from tag
+`v4.1`, commit `e3a3d4c57d5ecc01453a575621882a384c1995a3`:
 
     https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
 
@@ -43,7 +43,7 @@ Add the package to `build.zig.zon`, pinned by commit:
 
     zig fetch --save git+https://github.com/gro-a-tog/inter#<commit>
 
-The package has no build script. A `build.zig` reaches its files by path:
+The package has no build script. A `build.zig` refers to its files by path:
 
     const inter = b.dependency("inter", .{});
     const fonts = [_][]const u8{ "InterVariable.ttf", "InterVariable-Italic.ttf", "LICENSE.txt" };
