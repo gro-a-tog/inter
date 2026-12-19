@@ -24,7 +24,9 @@ default 14). Neither is hinted.
 The files come from release 4.1 of 2024-11-16, which upstream built from tag
 `v4.1`, commit `e3a3d4c57d5ecc01453a575621882a384c1995a3`:
 
-    https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+```text
+https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+```
 
 | File | SHA-256 |
 |---|---|
@@ -33,24 +35,31 @@ The files come from release 4.1 of 2024-11-16, which upstream built from tag
 | `InterVariable-Italic.ttf` | `d6f1f6a172d9e588438db9f986fd5cfad7b30f644374080a8a9d4d91e344586f` |
 | `LICENSE.txt` | `262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a` |
 
-To check a clone against the release, unpack the archive and compare:
+To check a clone, run this in it and compare the output with the checksums
+above:
 
-    sha256sum InterVariable.ttf InterVariable-Italic.ttf LICENSE.txt
+```sh
+sha256sum InterVariable.ttf InterVariable-Italic.ttf LICENSE.txt
+```
 
 ## Using it in a build
 
 Add the package to `build.zig.zon`, pinned by commit:
 
-    zig fetch --save git+https://github.com/gro-a-tog/inter#<commit>
+```sh
+zig fetch --save git+https://github.com/gro-a-tog/inter#<commit>
+```
 
 The package has no build script. A `build.zig` refers to its files by path:
 
-    const inter = b.dependency("inter", .{});
-    const fonts = [_][]const u8{ "InterVariable.ttf", "InterVariable-Italic.ttf", "LICENSE.txt" };
-    for (fonts) |name| {
-        const install = b.addInstallFile(inter.path(name), b.fmt("share/fonts/inter/{s}", .{name}));
-        b.getInstallStep().dependOn(&install.step);
-    }
+```zig
+const inter = b.dependency("inter", .{});
+const fonts = [_][]const u8{ "InterVariable.ttf", "InterVariable-Italic.ttf", "LICENSE.txt" };
+for (fonts) |name| {
+    const install = b.addInstallFile(inter.path(name), b.fmt("share/fonts/inter/{s}", .{name}));
+    b.getInstallStep().dependOn(&install.step);
+}
+```
 
 Install `LICENSE.txt` wherever the fonts go.
 
